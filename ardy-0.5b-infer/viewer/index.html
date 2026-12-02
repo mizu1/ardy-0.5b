@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>ARDY VRM Studio</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./studio.css">
+  <script type="importmap">
+    {"imports":{"three":"./vendor/three.module.js","three/addons/":"./vendor/addons/","@pixiv/three-vrm":"./vendor/three-vrm.module.min.js"}}
+  </script>
+</head>
+<body>
+  <header class="header">
+    <div class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></div>
+    <div class="brand">ARDY <span>VRM Studio</span></div>
+  </header>
+  <main class="workspace">
+    <section class="preview panel" aria-labelledby="preview-heading">
+      <div class="panel-heading">
+        <h1 id="preview-heading">动作预览</h1>
+        <span class="muted" id="clip-info">正在载入示例</span>
+      </div>
+      <div class="stage" id="stage">
+        <p id="stage-status" class="stage-status" role="status">正在加载默认角色…</p>
+        <button id="camera" class="stage-button" type="button" disabled>复位视角</button>
+      </div>
+      <div class="transport">
+        <input id="timeline" type="range" min="0" max="0" value="0" step="0.01" aria-label="播放进度" disabled>
+        <div class="transport-row">
+          <button id="play" type="button" disabled>播放</button>
+          <button id="restart" type="button" disabled>回到开头</button>
+          <span id="time" class="time">0.00 / 0.00 秒</span>
+          <label class="loop"><input id="loop" type="checkbox" checked> 循环</label>
+        </div>
+      </div>
+    </section>
+    <aside class="sidebar">
+      <section class="panel settings" aria-labelledby="motion-heading">
+        <h2 id="motion-heading">生成动作</h2>
+        <form id="generate-form">
+          <label for="prompt">英文动作描述</label>
+          <textarea id="prompt" name="text" rows="4" required maxlength="2048">a person walks forward and stops</textarea>
+          <div class="field-grid">
+            <div><label for="duration">时长（秒）</label><input id="duration" name="duration" type="number" min="1" max="10" step="0.1" value="4" required></div>
+            <div><label for="steps">去噪步数</label><input id="steps" name="steps" type="number" min="1" max="50" value="10" required></div>
+            <div><label for="seed">随机种子</label><input id="seed" name="seed" type="number" min="0" max="4294967295" value="0" required></div>
+          </div>
+          <button id="generate" class="primary" type="submit">生成并播放</button>
+          <p id="generation-status" class="status muted" role="status"></p>
+        </form>
+      </section>
+      <section class="panel settings" aria-labelledby="avatar-heading">
+        <h2 id="avatar-heading">VRM 角色</h2>
+        <p id="avatar-name" class="model-name">默认角色</p>
+        <div class="avatar-actions">
+          <button id="upload" type="button" disabled>上传 VRM</button>
+          <button id="default-avatar" type="button" disabled>恢复默认</button>
+          <input id="avatar-file" type="file" accept=".vrm" hidden>
+        </div>
+        <p id="avatar-status" class="status muted" role="status">支持 VRM 0.x 和 1.0，文件仅在浏览器中加载。</p>
+      </section>
+    </aside>
+  </main>
+  <script type="module" src="./studio.js"></script>
+</body>
+</html>

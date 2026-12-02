@@ -1,0 +1,13 @@
+# Large checkpoints excluded because of GitHub's 100 MB file limit
+ardy-0.5b-model/student-final/model.safetensors
+ardy-0.5b-model/student-final/onnx/student_fp32.onnx
+ardy-0.5b-model/student-final/onnx/student_int8.onnx
+
+__pycache__/
+*.pyc
+outputs/
+cache/
+runs/
+out/
+*.npy
+*.npz

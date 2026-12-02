@@ -1,0 +1,21 @@
+ARDY (github.com/nv-tlabs/ardy) + checkpoint ARDY-SOMA-RP-30FPS-Horizon60
+transformers==5.8.1 (ARDY environment), numpy, scipy, torch
+
+Student encoding environment (separate):
+  python 3.11
+  torch==2.4.1
+  transformers==4.44.2
+  peft==0.13.2
+  numpy==1.26.4
+  scikit-learn
+  llm2vec==0.2.3 (use from PYTHONPATH, sdist fails to build on Windows)
+
+Rendering environment (any python):
+  matplotlib
+  pillow
+  numpy
+
+GPU encoder (optional):
+  CUDA torch (e.g. ARDY venv torch 2.9.1+cu128)
+  transformers==4.44.2 + peft==0.13.2 installed with --target (overlay)
+  VRAM ~1.4 GB, ~4 ms/prompt

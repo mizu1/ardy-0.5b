@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+cache/
+runs/
+out/
+outputs/
+*.npy
+*.npz
