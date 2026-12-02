@@ -2,19 +2,19 @@
 
 Released weights for the ARDY text-encoder distillation: **Qwen2.5-0.5B + LLM2Vec adapter +
 Stage 1 LoRA + Stage 2 (IRA/OTIS) adapter**, merged into a single checkpoint, plus the
-896 鈫?4096 projection head.
+896 → 4096 projection head.
 
 ```
 student-final/
-鈹溾攢鈹€ model.safetensors      942 MB   (bf16, 290 tensors)
-鈹溾攢鈹€ head.pt                 14 MB   (linear 896 -> 4096, plain state dict)
-鈹溾攢鈹€ config.json / tokenizer.*       Qwen2.5-0.5B vocabulary
-鈹溾攢鈹€ student_encoder.py              reference encoder (llm2vec env)
-鈹斺攢鈹€ README.md
+├── model.safetensors      942 MB   (bf16, 290 tensors)
+├── head.pt                 14 MB   (linear 896 -> 4096, plain state dict)
+├── config.json / tokenizer.*       Qwen2.5-0.5B vocabulary
+├── student_encoder.py              reference encoder (llm2vec env)
+└── README.md
 gifs/                               rendered examples (skeleton + cel-shaded anime) in `ardy-0.5b-infer`
 student-final/onnx/
-鈹溾攢鈹€ student_fp32.onnx      2.0 GB   opset 17, bit-identical to torch (cos 1.0)
-鈹斺攢鈹€ student_int8.onnx      489 MB   dynamic int8, cos ~0.92 vs torch (experimental)
+├── student_fp32.onnx      2.0 GB   opset 17, bit-identical to torch (cos 1.0)
+└── student_int8.onnx      489 MB   dynamic int8, cos ~0.92 vs torch (experimental)
 ```
 
 > **Note:** the three large files above (`model.safetensors` and both ONNX exports) are
@@ -60,7 +60,7 @@ encoder = StudentTextEncoder("student-final")
 vectors, lengths = encoder(["a person walks forward and stops"])   # (1, 1, 4096), [1]
 ```
 
-Text 鈫?motion 鈫?GIF and the Gradio UI live in the **ardy-0.5b-infer** repository.
+Text → motion → GIF and the Gradio UI live in the **ardy-0.5b-infer** repository.
 Training code lives in **ardy-0.5b-train**.
 
 ## Metrics
