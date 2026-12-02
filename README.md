@@ -15,14 +15,17 @@ See each subdirectory's README for setup and usage.
 
 ## Model weights
 
+The full checkpoint is hosted on ModelScope:
+**https://www.modelscope.cn/models/GenshinImpartStart/ardy-0.5b**
+
 GitHub limits single files to 100 MB, so the large checkpoints are not included here:
 
-- `ardy-0.5b-model/student-final/model.safetensors` (942 MB)
-- `ardy-0.5b-model/student-final/onnx/student_fp32.onnx` (1.9 GB)
-- `ardy-0.5b-model/student-final/onnx/student_int8.onnx` (489 MB)
+- `model.safetensors` (942 MB)
+- `onnx/student_fp32.onnx` (1.9 GB)
+- `onnx/student_int8.onnx` (489 MB)
 
 The remaining files (config, tokenizer, `head.pt`, reference encoder) are kept in
-`ardy-0.5b-model/student-final/`. The full checkpoint can be reproduced with
+`ardy-0.5b-model/student-final/`. The checkpoint can also be reproduced with
 `ardy-0.5b-train/` (see `docs/student_release.md`), and the ONNX exports can be
 regenerated with `ardy-0.5b-infer/export_onnx.py`.
 

@@ -19,9 +19,10 @@ student-final/onnx/
 
 > **Note:** the three large files above (`model.safetensors` and both ONNX exports) are
 > not included in this repository because they exceed GitHub's 100 MB file limit.
-> Config/tokenizer, `head.pt` and the reference encoder are included. Rebuild the
-> checkpoint with `ardy-0.5b-train/` (see `docs/student_release.md`) and regenerate
-> ONNX with `ardy-0.5b-infer/export_onnx.py`.
+> Download them from ModelScope: https://www.modelscope.cn/models/GenshinImpartStart/ardy-0.5b
+> Config/tokenizer, `head.pt` and the reference encoder are included here. The checkpoint
+> can also be rebuilt with `ardy-0.5b-train/` (see `docs/student_release.md`) and ONNX
+> regenerated with `ardy-0.5b-infer/export_onnx.py`.
 
 ## ONNX
 
